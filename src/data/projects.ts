@@ -31,6 +31,7 @@ export type Project = {
   startDate: string;
   endDate: string;
   description: string;
+  documentUrl?: string;
   images: ProjectPhoto[];
   comments: CitizenComment[];
 };
@@ -128,6 +129,8 @@ export const projects: Project[] = [
     id: "sabzeh",
     shortTitle: "پیاده‌راه مرکزی",
     title: "توسعه پیاده‌راه فرهنگی و بازآفرینی بافت تاریخی",
+    documentUrl:
+      "https://shafaf.rasht.ir/inc/ajax.ashx?action=download&id=71291d9d-f4da-4ded-b39e-42ec94b758cd&md5=6889F053854FF742357B5D7ABDE02987&csrf=RBCCSBWZEF6CTDKN2YQKKKVQDKU3ER79",
     category: "بازآفرینی شهری",
     status: "مراحل پایانی",
     progress: 83,

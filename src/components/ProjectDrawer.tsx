@@ -10,6 +10,7 @@ import {
   ChevronRight,
   CircleDollarSign,
   Clock3,
+  FileText,
   Heart,
   Image as ImageIcon,
   MapPin,
@@ -19,6 +20,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 import type { CitizenComment, Project } from "../data/projects";
+import type { FundingRequestDraft } from "../data/fundingRequests";
 import { fa } from "../utils/fa";
 
 type Props = {
@@ -27,6 +29,7 @@ type Props = {
   onClose: () => void;
   onComment: (comment: CitizenComment) => void;
   onToast: (text: string) => void;
+  onFundingRequest: (request: FundingRequestDraft) => void;
 };
 const milestones = [
   "مطالعات و طراحی",
@@ -75,6 +78,7 @@ export default function ProjectDrawer({
   onClose,
   onComment,
   onToast,
+  onFundingRequest,
 }: Props) {
   const [activeImage, setActiveImage] = useState(0);
   const [lightbox, setLightbox] = useState(false);
@@ -82,6 +86,28 @@ export default function ProjectDrawer({
   const [rating, setRating] = useState<CitizenComment["rating"]>("پیشنهاد");
   const [text, setText] = useState("");
   const [liked, setLiked] = useState<string[]>([]);
+  const [fundingFormOpen, setFundingFormOpen] = useState(false);
+  const [fundingOrganization, setFundingOrganization] = useState("");
+  const [fundingContact, setFundingContact] = useState("");
+  const [fundingEmail, setFundingEmail] = useState("");
+  const [fundingPhone, setFundingPhone] = useState("");
+  const [fundingAmount, setFundingAmount] = useState("");
+  const [fundingProposal, setFundingProposal] = useState("");
+  const [fundingError, setFundingError] = useState("");
+  useEffect(() => {
+    setActiveImage(0);
+    setLightbox(false);
+    setName("");
+    setText("");
+    setFundingFormOpen(false);
+    setFundingOrganization("");
+    setFundingContact("");
+    setFundingEmail("");
+    setFundingPhone("");
+    setFundingAmount("");
+    setFundingProposal("");
+    setFundingError("");
+  }, [project?.id]);
   useEffect(() => {
     setActiveImage(0);
     setLightbox(false);
@@ -118,6 +144,39 @@ export default function ProjectDrawer({
     setText("");
     onToast("دیدگاه شما با موفقیت ثبت شد");
   };
+
+  const submitFundingRequest = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (
+      !fundingOrganization.trim() ||
+      !fundingContact.trim() ||
+      !/^\S+@\S+\.\S+$/.test(fundingEmail.trim()) ||
+      fundingProposal.trim().length < 20
+    ) {
+      setFundingError(
+        "نام مجموعه، نام رابط، ایمیل معتبر و شرح پیشنهاد (حداقل ۲۰ نویسه) را وارد کنید.",
+      );
+      return;
+    }
+    onFundingRequest({
+      projectId: project.id,
+      projectTitle: project.title,
+      organization: fundingOrganization.trim(),
+      contactName: fundingContact.trim(),
+      email: fundingEmail.trim(),
+      phone: fundingPhone.trim(),
+      amount: fundingAmount.trim(),
+      proposal: fundingProposal.trim(),
+    });
+    setFundingFormOpen(false);
+    setFundingOrganization("");
+    setFundingContact("");
+    setFundingEmail("");
+    setFundingPhone("");
+    setFundingAmount("");
+    setFundingProposal("");
+  };
+
   const vote = (id: string) =>
     setLiked((values) =>
       values.includes(id)
@@ -168,7 +227,21 @@ export default function ProjectDrawer({
             </button>
           </header>
           <div className="drawer-scroll">
-            <div className="project-detail-heading">
+            <div className="project-detail-heading relative">
+              {project.documentUrl && (
+                <span className="absolute left-0 -top-3.5">
+                  <a
+                    className="project-document-link"
+                    href={project.documentUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`سند پروژه ${project.shortTitle}`}
+                  >
+                    <FileText size={16} />
+                    <span>مشاهده سند پروژه</span>
+                  </a>
+                </span>
+              )}
               <div className="detail-label">
                 <span
                   className={`category-dot ${project.category === "حمل‌ونقل" ? "transport" : project.category === "محیط‌زیست" || project.category === "فضای سبز" ? "green" : project.category === "بازآفرینی شهری" ? "culture" : "infra"}`}
@@ -215,9 +288,11 @@ export default function ProjectDrawer({
               <div className="meta-card">
                 <CalendarDays size={17} />
                 <span>شروع پروژه</span>
-                <strong>{project.startDate}</strong>
+                <strong>
+                  {project.startDate} (تصویب {project.startDate})
+                </strong>
               </div>
-              <div className="meta-card contractor-card">
+              <div className="meta-card">
                 <ImageIcon size={17} />
                 <span>مجری طرح</span>
                 <strong>{project.contractor}</strong>
@@ -229,6 +304,130 @@ export default function ProjectDrawer({
               </div>
             </div>
             <p className="project-description">{project.description}</p>
+
+            {project.status === "تکمیل فاز اول" && (
+              <section
+                className="funding-opportunity"
+                aria-labelledby="funding-title"
+              >
+                <div className="funding-opportunity-heading">
+                  <span className="funding-icon">
+                    <CircleDollarSign size={17} />
+                  </span>
+                  <div>
+                    <strong id="funding-title">
+                      فرصت مشارکت در ادامه پروژه
+                    </strong>
+                    <span>برای پروژه‌های آماده ورود به فاز بعد</span>
+                  </div>
+                </div>
+                <p>
+                  اگر مجموعه یا سرمایه‌گذار هستید، پیشنهاد تأمین مالی یا مشارکت
+                  خود را برای بررسی ثبت کنید.
+                </p>
+                <button
+                  className="funding-open-button"
+                  onClick={() => {
+                    setFundingFormOpen((open) => !open);
+                    setFundingError("");
+                  }}
+                >
+                  {fundingFormOpen ? "بستن فرم" : "ارائه درخواست تأمین مالی"}{" "}
+                  <Send size={14} />
+                </button>
+                <AnimatePresence>
+                  {fundingFormOpen && (
+                    <motion.form
+                      className="funding-request-form"
+                      onSubmit={submitFundingRequest}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                    >
+                      <label>
+                        نام مجموعه / سرمایه‌گذار
+                        <input
+                          value={fundingOrganization}
+                          onChange={(e) =>
+                            setFundingOrganization(e.target.value)
+                          }
+                          maxLength={100}
+                          required
+                          placeholder="نام شرکت، نهاد یا سرمایه‌گذار"
+                        />
+                      </label>
+                      <label>
+                        نام شخص رابط
+                        <input
+                          value={fundingContact}
+                          onChange={(e) => setFundingContact(e.target.value)}
+                          maxLength={70}
+                          required
+                          placeholder="نام و نام خانوادگی"
+                        />
+                      </label>
+                      <div className="funding-contact-row">
+                        <label>
+                          ایمیل کاری
+                          <input
+                            type="email"
+                            value={fundingEmail}
+                            onChange={(e) => setFundingEmail(e.target.value)}
+                            maxLength={120}
+                            required
+                            placeholder="name@example.com"
+                            dir="ltr"
+                          />
+                        </label>
+                        <label>
+                          تلفن (اختیاری)
+                          <input
+                            type="tel"
+                            value={fundingPhone}
+                            onChange={(e) => setFundingPhone(e.target.value)}
+                            maxLength={30}
+                            placeholder="۰۱۳ ..."
+                          />
+                        </label>
+                      </div>
+                      <label>
+                        مبلغ یا دامنه پیشنهادی (اختیاری)
+                        <input
+                          value={fundingAmount}
+                          onChange={(e) => setFundingAmount(e.target.value)}
+                          maxLength={80}
+                          placeholder="مثلاً: مشارکت مرحله‌ای؛ مبلغ پس از مذاکره"
+                        />
+                      </label>
+                      <label>
+                        شرح پیشنهاد
+                        <textarea
+                          value={fundingProposal}
+                          onChange={(e) => setFundingProposal(e.target.value)}
+                          minLength={20}
+                          maxLength={700}
+                          required
+                          placeholder="زمینه همکاری، میزان یا نوع مشارکت و نکات مهم پیشنهادتان را شرح دهید..."
+                        />
+                      </label>
+                      {fundingError && (
+                        <p className="funding-form-error" role="alert">
+                          {fundingError}
+                        </p>
+                      )}
+                      <div className="funding-demo-note">
+                        نسخه نمایشی: درخواست در همین مرورگر ثبت می‌شود و به
+                        شهرداری یا مجری پروژه ارسال نمی‌شود.
+                      </div>
+                      <button type="submit" className="funding-submit-button">
+                        <Send size={14} /> ثبت درخواست آزمایشی
+                      </button>
+                    </motion.form>
+                  )}
+                </AnimatePresence>
+              </section>
+            )}
+
             <section className="milestone-section">
               <div className="section-heading">
                 <div>

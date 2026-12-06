@@ -809,6 +809,10 @@ textarea:focus-visible {
   background: #e5f3eb;
   color: #12845d;
 }
+.map-zoom-controls button.active {
+  background: #dcefe4;
+  color: #177652;
+}
 .map-zoom-controls span {
   height: 1px;
   background: #e1e5df;
@@ -953,6 +957,163 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   color: #e7f0ea;
+}
+.park-ticket-drawer {
+  width: min(430px, 100vw);
+}
+.park-ticket-content {
+  padding: 18px 20px 24px;
+}
+.park-photo-main {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border: 1px solid rgba(220, 239, 228, 0.1);
+  border-radius: 12px;
+  background: #172521;
+}
+.park-photo-main img,
+.park-photo-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.park-photo-main > span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: rgba(12, 24, 19, 0.78);
+  color: #f0f5f1;
+  font-size: 9px;
+}
+.park-photo-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 9px;
+}
+.park-photo-thumbnails button {
+  height: 66px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(220, 239, 228, 0.12);
+  border-radius: 8px;
+  background: #172521;
+  cursor: pointer;
+  opacity: 0.68;
+}
+.park-photo-thumbnails button.active,
+.park-photo-thumbnails button:hover {
+  border-color: #69c991;
+  opacity: 1;
+}
+.park-ticket-heading {
+  margin-top: 21px;
+}
+.park-ticket-heading h2 {
+  margin: 4px 0 7px;
+  color: #edf5ef;
+  font-size: 22px;
+}
+.park-ticket-heading p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: #8ca497;
+  font-size: 10px;
+}
+.park-ticket-description {
+  margin: 17px 0;
+  color: #a4b7aa;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.park-ticket-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(220, 239, 228, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+  background: #15211e;
+}
+.park-ticket-quantity > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.park-ticket-quantity strong {
+  color: #e1ece4;
+  font-size: 11px;
+}
+.park-ticket-quantity span {
+  color: #81958a;
+  font-size: 9px;
+}
+.ticket-quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.ticket-quantity-control button {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid rgba(220, 239, 228, 0.14);
+  border-radius: 8px;
+  background: #1d3028;
+  color: #c3ded0;
+  cursor: pointer;
+}
+.ticket-quantity-control button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.ticket-quantity-control output {
+  min-width: 20px;
+  color: #eef5f0;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.park-ticket-pay {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+  border: 1px solid rgba(92, 196, 131, 0.24);
+  border-radius: 9px;
+  padding: 11px;
+  background: #2e9c67;
+  color: #082819;
+  font-size: 11px;
+  font-weight: 700;
+}
+.park-ticket-pay:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+.park-ticket-demo-note {
+  margin: 9px 0 0;
+  color: #cbb17d;
+  font-size: 9px;
+  line-height: 1.8;
+  text-align: center;
+}
+.park-drawer-spacer {
+  width: 31px;
+  height: 31px;
 }
 .drawer-header {
   height: 55px;
@@ -1129,6 +1290,23 @@ textarea:focus-visible {
   color: #9bad9f;
   line-height: 2;
   margin: 10px 2px 14px;
+}
+.project-document-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 2px 0;
+  padding: 6px 10px;
+  border: 1px solid rgba(107, 182, 144, 0.22);
+  border-radius: 8px;
+  color: #a7d8ba;
+  background: rgba(36, 104, 72, 0.16);
+  font-size: 9px;
+  text-decoration: none;
+}
+.project-document-link:hover {
+  background: rgba(36, 104, 72, 0.28);
+  color: #d4efdc;
 }
 .section-heading {
   display: flex;
@@ -1923,6 +2101,81 @@ textarea:focus-visible {
 .project-marker-wrap {
   padding: 0;
   line-height: 1;
+  z-index: 2;
+}
+.municipality-pin-wrap {
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 0;
+}
+.municipality-map-pin {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 5px;
+  background: #176d4e;
+  color: #fff;
+  box-shadow: 0 2px 9px rgba(17, 51, 36, 0.4);
+  transform: rotate(-45deg);
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+.municipality-pin-wrap:hover .municipality-map-pin,
+.municipality-pin-wrap:focus-visible .municipality-map-pin {
+  background: #10563d;
+  transform: rotate(-45deg) scale(1.12);
+}
+.park-pin-wrap {
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+.park-map-pin {
+  display: grid;
+  width: 25px;
+  height: 24.5px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 5px;
+  background: #e2841f;
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(67, 45, 17, 0.48);
+  font-size: 17px;
+  transform: rotate(-45deg);
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+.park-pin-wrap:hover .park-map-pin,
+.park-pin-wrap:focus-visible .park-map-pin {
+  background: #b86e20;
+  transform: rotate(-45deg) scale(1.12);
+}
+.park-map-pin > svg {
+  font-style: normal;
+  transform: rotate(45deg);
+  fill: white;
+}
+.municipality-map-pin > span {
+  font:
+    300 10px "Vazirmatn",
+    sans-serif;
+  transform: rotate(45deg);
+}
+.municipality-map-popup .maplibregl-popup-content {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #174b37;
+  font:
+    600 12px "Vazirmatn",
+    sans-serif;
 }
 .maplibregl-canvas {
   outline: none;
@@ -2292,4 +2545,134 @@ textarea:focus-visible {
   .issue-report-dialog {
     max-height: 92svh;
   }
+}
+
+/* Funder requests for projects marked as phase-one complete */
+.funding-opportunity {
+  margin: 14px 0 17px;
+  padding: 13px;
+  border: 1px solid rgba(105, 191, 141, 0.22);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(34, 83, 56, 0.25),
+    rgba(17, 37, 28, 0.38)
+  );
+}
+.funding-opportunity-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.funding-icon {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(66, 161, 102, 0.18);
+  color: #84d4a0;
+}
+.funding-opportunity-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.funding-opportunity-heading strong {
+  font-size: 10px;
+  color: #e4f0e6;
+}
+.funding-opportunity-heading span {
+  font-size: 8px;
+  color: #83a891;
+}
+.funding-opportunity > p {
+  margin: 9px 0 10px;
+  color: #9bb2a0;
+  font-size: 9px;
+  line-height: 1.9;
+}
+.funding-open-button,
+.funding-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(92, 196, 131, 0.36);
+  border-radius: 8px;
+  background: #2e9c67;
+  color: #082819;
+  padding: 8px 11px;
+  font-size: 9px;
+  font-weight: 700;
+  transition: background 0.18s;
+}
+.funding-open-button:hover,
+.funding-submit-button:hover {
+  background: #54bd83;
+}
+.funding-request-form {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+  border-top: 1px solid rgba(220, 239, 228, 0.09);
+  padding-top: 11px;
+}
+.funding-request-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #a8bbae;
+  font-size: 8px;
+}
+.funding-request-form input,
+.funding-request-form textarea {
+  width: 100%;
+  border: 1px solid rgba(220, 239, 228, 0.11);
+  border-radius: 7px;
+  background: #0d1715;
+  color: #e2ede5;
+  padding: 8px 9px;
+  font-size: 9px;
+  outline: 0;
+}
+.funding-request-form input:focus,
+.funding-request-form textarea:focus {
+  border-color: #56ae7d;
+  box-shadow: 0 0 0 3px rgba(75, 169, 115, 0.09);
+}
+.funding-request-form input::placeholder,
+.funding-request-form textarea::placeholder {
+  color: #62766a;
+}
+.funding-request-form textarea {
+  min-height: 85px;
+  resize: vertical;
+  line-height: 1.8;
+}
+.funding-contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.funding-demo-note {
+  padding: 7px 8px;
+  border: 1px solid rgba(210, 164, 95, 0.15);
+  border-radius: 7px;
+  background: rgba(126, 89, 36, 0.12);
+  color: #cbb17d;
+  font-size: 8px;
+  line-height: 1.8;
+}
+.funding-form-error {
+  margin: 0;
+  color: #ffab9b;
+  font-size: 8px;
+  line-height: 1.8;
+}
+.funding-submit-button {
+  align-self: flex-start;
 }

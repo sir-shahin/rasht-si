@@ -15,6 +15,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import MapPanel from "./components/MapPanel";
 import ProjectDrawer from "./components/ProjectDrawer";
+import ParkTicketDrawer from "./components/ParkTicketDrawer";
 import IssueReportForm from "./components/IssueReportForm";
 import {
   projects,
@@ -63,6 +64,7 @@ export default function App() {
     "همه وضعیت‌ها",
   );
   const [selected, setSelected] = useState<Project | null>(null);
+  const [parkTicketsOpen, setParkTicketsOpen] = useState(false);
   const [summaryOpen, setSummaryOpen] = useState(true);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [commentsByProject, setCommentsByProject] =
@@ -130,8 +132,13 @@ export default function App() {
     setIssueFormOpen(true);
   };
   const openProject = (project: Project) => {
+    setParkTicketsOpen(false);
     setSelected(project);
     setMobileMenu(false);
+  };
+  const openParkTickets = () => {
+    setSelected(null);
+    setParkTicketsOpen(true);
   };
   const categoryClass = (item: Project) =>
     item.category === "حمل‌ونقل"
@@ -383,6 +390,7 @@ export default function App() {
             pickLocationMode={pickIssueLocation}
             issueLocation={issueLocation}
             onLocationPick={chooseIssueLocation}
+            onParkSelect={openParkTickets}
           />
           <div className="map-floating-top">
             <div className="map-context">
@@ -457,7 +465,13 @@ export default function App() {
             onClose={() => setSelected(null)}
             onComment={postComment}
             onToast={notify}
+            onFundingRequest={() => {}}
           />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {parkTicketsOpen && (
+          <ParkTicketDrawer onClose={() => setParkTicketsOpen(false)} />
         )}
       </AnimatePresence>
       <AnimatePresence>
